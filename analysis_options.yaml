@@ -1,0 +1,4 @@
+analyzer:
+  errors:
+    # tool/selftest.dart imports the engine by relative path so it runs without `pub get`.
+    avoid_relative_lib_imports: ignore
