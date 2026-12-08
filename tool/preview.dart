@@ -154,7 +154,7 @@ void main(List<String> args) {
     text(busiest.isEmpty ? 'at rest' : 'busiest: ${busiest.join(',  ')}', x, y + innerH - 4, size: 12);
   }
   text(
-      'made-up player  ·  notes to a finger: ${engine.notes.matched}, unmatched ${engine.notes.unmatched}  ·  version 1.1',
+      'made-up player  ·  notes to a finger: ${engine.notes.matched}, unmatched ${engine.notes.unmatched}  ·  version 1.2',
       12,
       956,
       size: 12);

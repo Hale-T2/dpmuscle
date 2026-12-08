@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -46,7 +47,11 @@ class _MuscleScreenState extends State<MuscleScreen> with SingleTickerProviderSt
   ForceModel get _force => (_demo || _midi) ? _midiForce : _micForce;
 
   bool _midi = false, _demo = false, _showSettings = false;
-  bool _frontCamera = false, _gpu = true, _swap = false, _fromBelow = false;
+  bool _frontCamera = false, _swap = false, _fromBelow = false;
+
+  // On Android hand tracking starts on the graphics chip, where it was first seen to work. The
+  // iPad layer has not run yet, so it starts on the processor, the plainer path; Settings switches.
+  bool _gpu = defaultTargetPlatform != TargetPlatform.iOS;
   bool _starting = true, _retriedOnCpu = false;
   int _cameraRate = 30, _sampleRate = 48000, _inputId = -1, _actualSampleRate = 0, _requestedFps = 0;
   double _gainDb = 0, _fullScale = 0.15, _aspect = 16 / 9, _cameraFps = 0, _trackRate = 0, _trackMs = 0;
@@ -642,9 +647,12 @@ class _MuscleScreenState extends State<MuscleScreen> with SingleTickerProviderSt
                   ),
                 )
               else if (_error == null)
-                // The native PreviewView handles rotation, cropping and front-camera
+                // The native preview view handles rotation, cropping and front-camera
                 // mirroring itself, so the picture and the skeleton share one frame.
-                const AndroidView(viewType: PoseService.previewViewType),
+                if (defaultTargetPlatform == TargetPlatform.iOS)
+                  const UiKitView(viewType: PoseService.previewViewType)
+                else
+                  const AndroidView(viewType: PoseService.previewViewType),
               RepaintBoundary(
                 child: CustomPaint(
                   painter: HandOverlayPainter(engine: engine, mirror: _frontCamera && !_demo, repaint: _tick),

@@ -1,0 +1,20 @@
+name: dpmuscle_ios
+description: DPmuscle's native layer for the iPad (camera, hand tracking, microphone, MIDI). Used only by the DPmuscle app in this repository.
+version: 1.2.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.3.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+# The Swift code is in ios/dpmuscle_ios/Sources/dpmuscle_ios/. Flutter finds it through the
+# pluginClass below and builds it as a Swift package (ios/dpmuscle_ios/Package.swift).
+flutter:
+  plugin:
+    platforms:
+      ios:
+        pluginClass: DpmusclePlugin

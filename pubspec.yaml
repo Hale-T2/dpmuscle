@@ -1,16 +1,20 @@
 name: dpmuscle
 description: DPmuscle, a live picture of the muscle load of piano playing, estimated on the tablet from the camera and the notes.
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
 
 # No third-party packages: the engine is pure Dart, and camera, sound, MIDI and
-# permissions are handled by the native layer in MainActivity.kt.
+# permissions are handled by the native layer. On Android that is native/android/MainActivity.kt,
+# which tool/setup_android.dart installs. On the iPad it is the small plugin below, kept in this
+# repository; Android builds ignore it.
 dependencies:
   flutter:
     sdk: flutter
+  dpmuscle_ios:
+    path: native/ios/dpmuscle_ios
 
 dev_dependencies:
   flutter_test:

@@ -4,7 +4,8 @@ import 'package:flutter/services.dart';
 
 import '../muscle/muscle_engine.dart';
 
-/// One camera frame's tracking result, as sent by MainActivity.kt.
+/// One camera frame's tracking result, as sent by the native layer (MainActivity.kt on Android,
+/// the dpmuscle_ios plugin on the iPad).
 class TrackingPacket {
   TrackingPacket(this.t, this.latencyMs, this.aspect, this.cameraFps, this.hands);
 
@@ -61,8 +62,9 @@ class MidiMessage {
 class TrackerInfo {
   const TrackerInfo(this.delegate, this.microphone, this.input, this.sampleRate, this.requestedFps);
   final String delegate; // 'GPU' or 'CPU': what is actually running
-  final String microphone; // audio source in use ('unprocessed', 'voice recognition'), empty if none
-  final String input; // the microphone in use, 'Default input' when Android chose
+  final String
+      microphone; // audio source in use ('unprocessed', 'voice recognition', 'measurement mode'), empty if none
+  final String input; // the microphone in use, 'Default input' when the tablet chose
   final int sampleRate; // sample rate actually running, 0 if no sound
   final int requestedFps; // frame rate asked of the camera, 0 if it offered no choice
 }
@@ -91,7 +93,7 @@ class PoseService {
     required int cameraFps, // 30, 60, or 0 for the fastest the camera offers
     required bool audio,
     required int sampleRate,
-    required int inputId, // from [audioInputs], or -1 to let Android choose
+    required int inputId, // from [audioInputs], or -1 to let the tablet choose
   }) async {
     final res = await _control.invokeMapMethod<String, Object?>('start', {
       'front': frontCamera,

@@ -3,12 +3,16 @@
 .packages
 build/
 /android/
+/ios/
 .idea/
 *.iml
 .flutter-plugins
 .flutter-plugins-dependencies
 pubspec.lock
-# Downloaded by tool/setup_android.dart
+# Downloaded by tool/setup_android.dart or tool/setup_ios.dart
 assets/models/*.task
 # Made by tool/preview.dart
 preview.svg
+# Made by Xcode or Swift inside the iPad plugin
+.build/
+.swiftpm/

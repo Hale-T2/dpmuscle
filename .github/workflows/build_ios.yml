@@ -1,0 +1,67 @@
+name: Check the iPad build
+
+# Compiles the iPad app on one of GitHub's Macs, without signing it, to show that the Swift
+# code and its setup build. What comes out cannot be installed on an iPad: installing needs an
+# Apple account's signature, which is added on a Mac (README, "Installing on an iPad").
+#
+# The last part of the build's output is kept in the branch "build-logs" (file ios.txt), where
+# it can be read without signing in to GitHub.
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      verbose:
+        description: Keep the full, very long build output
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # only to write the branch "build-logs"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash # so that a failing command in a pipe fails the step
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Generate the iPad project for this Flutter version
+        run: flutter create --org io.github.halet2 --platforms=ios --project-name dpmuscle . 2>&1 | tee -a build_ios.log
+      - name: Set it up and download the hand-tracking model
+        run: dart tool/setup_ios.dart 2>&1 | tee -a build_ios.log
+      - name: Stop if the hand-tracking model did not arrive
+        run: test -s assets/models/hand_landmarker.task
+      - name: Engine self-test
+        run: dart tool/selftest.dart 2>&1 | tee -a build_ios.log
+      - name: Build the iPad app without signing
+        id: build
+        run: |
+          flutter pub get 2>&1 | tee -a build_ios.log
+          flutter build ios --release --no-codesign ${{ inputs.verbose && '-v' || '' }} 2>&1 | tee -a build_ios.log
+      - name: Keep the end of the build output where it can be read
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/log"
+          cd "$RUNNER_TEMP/log"
+          {
+            echo "DPmuscle iPad build check"
+            echo "commit $GITHUB_SHA, run $GITHUB_RUN_ID, $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "build step: ${{ steps.build.outcome || 'not reached' }}"
+            xcodebuild -version | tr '\n' ' '
+            echo
+            flutter --version | head -n 1
+            echo "----"
+            tail -c 400000 "$GITHUB_WORKSPACE/build_ios.log" 2>/dev/null || echo "(no output was captured)"
+          } > ios.txt
+          git init -q -b build-logs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ios.txt
+          git commit -q -m "iPad build log for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" build-logs

@@ -27,7 +27,7 @@ const List<FontFeature> kTabular = [FontFeature.tabularFigures()];
 
 /// Fixed-point number with a real minus sign, and never a "negative zero".
 /// Shown at the end of the status line, so that it is clear which build is on the tablet.
-const String kVersion = '1.1';
+const String kVersion = '1.2';
 
 String fmtNum(double v, [int digits = 0]) {
   final s = v.abs().toStringAsFixed(digits);
