@@ -1,0 +1,192 @@
+DPmuscle iPad build check
+commit a34d81fe8a9ee25a14e10c3b82ca0350935542ea, run 48146175179, 2026-12-08T19:51:42Z
+build step: success
+Xcode 26.6 Build version 17F113 
+Flutter 3.50.2 • channel stable • https://github.com/flutter/flutter.git
+----
+Recreating project ....
+  ios/Runner.xcworkspace/contents.xcworkspacedata (created)
+  ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist (created)
+  ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings (created)
+  ios/RunnerTests/RunnerTests.swift (created)
+  ios/Runner/Info.plist (created)
+  ios/Runner/Runner-Bridging-Header.h (created)
+  ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png (created)
+  ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md (created)
+  ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json (created)
+  ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png (created)
+  ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png (created)
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png (created)
+  ios/Runner/Base.lproj/LaunchScreen.storyboard (created)
+  ios/Runner/Base.lproj/Main.storyboard (created)
+  ios/Runner/AppDelegate.swift (created)
+  ios/Runner/SceneDelegate.swift (created)
+  ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata (created)
+  ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist (created)
+  ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings (created)
+  ios/Runner.xcodeproj/project.pbxproj (created)
+  ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme (created)
+  ios/Flutter/Debug.xcconfig (created)
+  ios/Flutter/Release.xcconfig (created)
+  ios/Flutter/AppFrameworkInfo.plist (created)
+  ios/.gitignore (created)
+  dpmuscle.iml (created)
+  .idea/runConfigurations/main_dart.xml (created)
+  .idea/libraries/Dart_SDK.xml (created)
+  .idea/libraries/KotlinJavaRuntime.xml (created)
+  .idea/modules.xml (created)
+  .idea/workspace.xml (created)
+Got dependencies.
+Upgrading analysis_options.yaml to exclude build and platform directories.
+Wrote 46 files.
+
+All done!
+You can find general documentation for Flutter at: https://docs.flutter.dev/
+Detailed API documentation is available at: https://api.flutter.dev/
+If you prefer video documentation, consider: https://www.youtube.com/c/flutterdev
+
+In order to run your application, type:
+
+  $ flutter run
+
+Your application code is in ./lib/main.dart.
+
+patched ios/Runner/Info.plist
+oldest iOS is fine in ios/Runner.xcodeproj/project.pbxproj
+downloading hand_landmarker.task ... 7.8 MB
+
+Done. Next: flutter pub get, then flutter run --release with the iPad plugged in.
+Model: MyoSuite myoHands (myo-sim), right hand; MuJoCo 3.17.0
+
+The table
+  ok    23 joints, 28 bodies, 39 muscles, 18 balanced joints
+  ok    six muscle groups cover every muscle except the two forearm rotators   37 grouped
+  ok    fitted muscle geometry is close to MuJoCo (stored with the table)   moment arms RMS 0.032 mm; loads 95% within 0.08%, worst 6.2% of peak force
+
+Skeleton against MuJoCo
+  ok    landmark positions for 12 random poses, wrist included   worst 4.1e-10 m
+  ok    gravity torque at every joint   worst 6.6e-11 N m
+  ok    fingertip lift per radian of every joint   worst 2.0e-11 m
+
+Muscles against MuJoCo
+  ok    muscle strength curve (active and passive force)   worst 6.9e-9 N
+  ok    polynomials evaluated as in the exporter   worst 5.4e-13
+  ok    moment arms within 3 mm of MuJoCo at 10 random poses, typically within 0.1 mm   RMS 0.014 mm, worst 0.28 mm
+
+Least-effort solver
+  ok    finds the exact optimum (optimality conditions hold)   worst breach 5.6e-16
+  ok    same answer as the reference solver on 60 cases   worst difference 5.0e-10
+  ok    the muscle problem is set up as in the exporter   worst difference 1.0e-10
+  ok    posture and key forces in, same loads out   worst difference 5.1e-10
+  ok    loads agree with MuJoCo's exact geometry: within 0.2% of peak force on average, 8% at worst   average 0.018%, worst 1.8%
+        (0.79 ms per solve on this computer)
+
+Fitting the model's fingers to landmarks
+  ok    recovers 15 finger poses from MuJoCo's landmarks   worst joint error 0.09 deg
+  ok    a hand a quarter larger gives the same angles   worst 0.09 deg
+  ok    the model hand reads as a right hand, its mirror image as a left hand
+  ok    a perfectly flat hand is reported as undecidable, not guessed
+  ok    finger curl has the sign MuJoCo gave
+
+Muscle estimate
+  ok    at rest every muscle carries under 5% of its peak force   highest 2.0%
+  ok    holding the hand level is done by wrist extensors, not flexors
+  ok    thumb: more key force asks for more muscle work   total load 0.07 < 0.14 < 0.26
+  ok    thumb: the muscle that gains most belongs to that finger   OP
+  ok    index: more key force asks for more muscle work   total load 0.11 < 0.28 < 0.56
+  ok    index: the muscle that gains most belongs to that finger   LU_RB2
+  ok    middle: more key force asks for more muscle work   total load 0.10 < 0.24 < 0.47
+  ok    middle: the muscle that gains most belongs to that finger   LU_RB3
+  ok    ring: more key force asks for more muscle work   total load 0.09 < 0.20 < 0.38
+  ok    ring: the muscle that gains most belongs to that finger   RI4
+  ok    little: more key force asks for more muscle work   total load 0.12 < 0.29 < 0.57
+  ok    little: the muscle that gains most belongs to that finger   LU_RB5
+  ok    a 6 N key force stays well inside the muscles' strength   highest 15%
+
+Force model (same numbers as dptutor)
+  ok    MIDI velocity 20 is a hammer speed of 0.5 m/s
+  ok    MIDI velocity 110 is a hammer speed of 4 m/s
+  ok    4 m/s needs an average key force of 10.15 N   10.15 N
+  ok    an uncalibrated microphone gives no force unless a rough reference is set
+
+Listening (made-up piano)
+  ok    hears every note once   7 of 7
+  ok    note times right to within 8 ms   worst 2.1 ms
+  ok    pitches right
+  ok    eight times the hammer speed reads 18 dB louder   18.0 dB
+  ok    digital gain does not change the reported loudness
+
+Whole chain with the made-up player (MIDI-style notes)
+  ok    no tracking noise, 60 frames/s: every note goes to the right finger   84 of 84
+  ok    no tracking noise: finger angles followed to within 15 degrees while playing   median 0.0, worst 7.7 deg
+  ok    left and right never confused
+  ok    0.8 mm tracking noise, 30 frames/s: at least 95% of notes to the right finger   84 of 84, delay 20 ms
+  ok    0.8 mm tracking noise, 60 frames/s: at least 95% of notes to the right finger   84 of 84, delay 20 ms
+  ok    0.8 mm noise: typical finger-angle error under 2 degrees   median 0.7, 95% under 3.2 deg
+  ok    forces match the notes played
+  ok    while playing, the muscle that gains most belongs to the striking finger for all ten fingers   10 of 10
+  ok    0.8 mm tracking noise, 120 frames/s: at least 95% of notes to the right finger   84 of 84, delay 20 ms
+  ok    2 mm tracking noise, 60 frames/s: still at least 75% right (shown for information)   83 of 84
+
+Whole chain with the made-up piano heard through the microphone path
+  ok    at least 90% of notes go to the right finger   84 of 84
+  ok    few phantom notes (a second finger wrongly added to a note): under 5%   0 extra on 84 notes
+        force ratio (estimated / true): median 0.96, range 0.55 to 1.47
+  ok    forces from loudness: typical note within 15% of the true force
+  ok    forces from loudness: 19 notes in 20 within a factor of two   100%
+
+As on the tablet: slow tracking, late results
+  ok    tracker at about 8 results a second: at least 85% of notes to the right finger (it was none)   147 of 151 at 8.5 results/s
+  ok    and under 5% to a wrong finger   0
+  ok    the same through the microphone path, chords heard as one sound: at least 85%   150 of 151
+  ok    tracker at under 6 results a second: still at least 70%   134 of 151 at 5.7 results/s
+  ok    tracker at full speed with late, uneven delivery: at least 95%   151 of 151 at 28.7 results/s
+
+Finding the keys in the picture
+  ok    middle C to the C above is seven white keys (165.2 mm)
+  ok    camera at the bass end: the keys are found within 45 notes of a piece that moves about   at most 28 notes
+  ok    camera at the bass end, 8 results a second and 2 mm noise: knowing the keys gives clearly more right fingers   51% against 28% of 1180 notes
+  ok    camera at the bass end: under 22% of notes to a wrong finger there   14%; 15% of notes placed by the key alone
+  ok    camera on the music stand: the keys are found within 45 notes of a piece that moves about   at most 28 notes
+  ok    camera on the music stand, 8 results a second and 2 mm noise: knowing the keys gives clearly more right fingers   63% against 28% of 1180 notes
+  ok    camera on the music stand: under 22% of notes to a wrong finger there   11%; 20% of notes placed by the key alone
+  ok    without a camera picture no keyboard is looked for
+
+What the first run on the tablet showed up
+  ok    uncalibrated microphone: no force above the ceiling of 30 N   highest 11.3 N
+  ok    uncalibrated microphone: the loudest notes read as loud, a middling one as middling   loudest ff 11.3 N, middling p 1.2 N
+  ok    a calibrated microphone is left alone
+  ok    a clawed posture with no key pressed: under 8% load (it was 40%)   now 5%
+  ok    a tracked shape no hand can take does not move the fingers shown   fit error 0.96 rad
+
+73 passed, 0 failed
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.16 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Warning: Building for device with codesigning disabled. You will have to manually codesign before deploying to device.
+Xcode is fetching Swift Package Manager dependencies. This may take several minutes...
+  Fetching from https://github.com/google-ai-edge/mediapipe...     
+Building io.github.halet2.dpmuscle for device (ios-release)...
+Running Xcode build...                                          
+Xcode build done.                                           71.8s
+✓ Built build/ios/iphoneos/Runner.app (53.1MB)
